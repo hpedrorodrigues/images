@@ -52,7 +52,7 @@ jobs:
           echo "epoch=$(date -u +%s)" >> ${GITHUB_OUTPUT}
         shell: sh
       - name: Publish to GitHub Container Registry
-        uses: chainguard-images/actions/apko-snapshot@e8907f11be16894d4012e2b160466c63ee8004ac # main
+        uses: chainguard-images/actions/apko-snapshot@dc798ba89d2b83c24bb8467487d581c0932535fa # main
         with:
           config: ${{ inputs.image }}/${{ inputs.image }}.apko.yaml
           base-tag: ghcr.io/${{ inputs.owner }}/${{ inputs.image }}
