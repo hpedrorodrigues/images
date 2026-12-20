@@ -6,8 +6,22 @@ vars:
 tasks:
   build:
     cmds:
-      - '! [ -f {{ .IMAGE }}.melange.yaml ] || docker run --privileged -v "${PWD}:/work" cgr.dev/chainguard/melange build {{ .IMAGE }}.melange.yaml'
-      - 'apko build {{ .IMAGE }}.apko.yaml {{ .REGISTRY }}/{{ .IMAGE }}:latest {{ .IMAGE }}-latest.apko.tar'
+      - |
+        set -- build "{{ .IMAGE }}.apko.yaml" "{{ .REGISTRY }}/{{ .IMAGE }}:latest" "{{ .IMAGE }}-latest.apko.tar"
+        if [ -f "{{ .IMAGE }}.melange.yaml" ]; then
+          docker run --rm --privileged --tmpfs /keys --volume "${PWD}:/work" \
+            --entrypoint /usr/bin/sh cgr.dev/chainguard/melange:latest-dev -c '
+              melange keygen /keys/melange.rsa &&
+              melange build "{{ .IMAGE }}.melange.yaml" --empty-workspace \
+                --signing-key /keys/melange.rsa --out-dir /tmp/packages &&
+              cp /keys/melange.rsa.pub /tmp/packages/ &&
+              cp -R /tmp/packages /work/
+            ' || exit 1
+          docker run --rm --volume "${PWD}:/work" --workdir /work cgr.dev/chainguard/apko \
+            "${@}" --build-repository-append /work/packages --keyring-append /work/packages/melange.rsa.pub
+        else
+          apko "${@}"
+        fi
     requires:
       vars:
         - IMAGE

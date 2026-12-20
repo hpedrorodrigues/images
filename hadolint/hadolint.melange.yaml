@@ -1,6 +1,6 @@
 package:
   name: hadolint
-  version: 2.14.0
+  version: 2.17.0
   epoch: 0
   target-architecture:
     - x86_64
@@ -43,7 +43,7 @@ pipeline:
     with:
       repository: https://github.com/hadolint/hadolint.git
       tag: v${{package.version}}
-      expected-commit: 57e1618d78fd469a92c1e584e8c9313024656623
+      expected-commit: 705243a7125060530cad1a88f8b04c39934a8345
   - runs: |
       # https://github.com/Homebrew/homebrew-core/blob/9d824ec719cb59697557fb3c5541bdfc61e22933/Formula/h/hadolint.rb#L25-L33
       cabal v2-update
