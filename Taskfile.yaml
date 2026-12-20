@@ -3,27 +3,39 @@ version: '3'
 includes:
   debug:
     taskfile: debug/Taskfile.yml
+    dir: debug
     internal: true
   envsubst:
     taskfile: envsubst/Taskfile.yml
+    dir: envsubst
+    internal: true
+  gdb:
+    taskfile: gdb/Taskfile.yml
+    dir: gdb
     internal: true
   hadolint:
     taskfile: hadolint/Taskfile.yml
+    dir: hadolint
     internal: true
   prettier:
     taskfile: prettier/Taskfile.yml
+    dir: prettier
     internal: true
   shellcheck:
     taskfile: shellcheck/Taskfile.yml
+    dir: shellcheck
     internal: true
   shfmt:
     taskfile: shfmt/Taskfile.yml
+    dir: shfmt
     internal: true
   tf:
     taskfile: tf/Taskfile.yml
+    dir: tf
     internal: true
   tools:
     taskfile: tools/Taskfile.yml
+    dir: tools
     internal: true
 
 tasks:
@@ -31,6 +43,7 @@ tasks:
     deps:
       - task: debug:common:build
       - task: envsubst:common:build
+      - task: gdb:common:build
       - task: hadolint:common:build
       - task: prettier:common:build
       - task: shellcheck:common:build
@@ -41,6 +54,7 @@ tasks:
     deps:
       - task: debug:common:load
       - task: envsubst:common:load
+      - task: gdb:common:load
       - task: hadolint:common:load
       - task: prettier:common:load
       - task: shellcheck:common:load

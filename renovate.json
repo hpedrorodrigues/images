@@ -15,10 +15,8 @@
       "customType": "regex",
       "description": "Bump hadolint version and its expected-commit together",
       "managerFilePatterns": ["/hadolint/hadolint\\.melange\\.ya?ml$/"],
-      "matchStringsStrategy": "combination",
       "matchStrings": [
-        "version:\\s*(?<currentValue>\\S+)",
-        "expected-commit:\\s*(?<currentDigest>[0-9a-f]{7,40})"
+        "\\n  version:\\s*(?<currentValue>\\S+)[\\s\\S]*?\\n\\s*expected-commit:\\s*(?<currentDigest>[0-9a-f]{40})"
       ],
       "depNameTemplate": "hadolint/hadolint",
       "datasourceTemplate": "github-tags",
