@@ -9,8 +9,8 @@ package:
 environment:
   contents:
     repositories:
-      - https://dl-cdn.alpinelinux.org/alpine/edge/main
-      - https://dl-cdn.alpinelinux.org/alpine/edge/community
+      - https://dl-cdn.alpinelinux.org/alpine/v3.25/main
+      - https://dl-cdn.alpinelinux.org/alpine/v3.25/community
     # https://github.com/hadolint/hadolint/blob/0d4f787e3f8211457c4423febc24680a313c43d0/.github/workflows/release.yml#L47-L52
     packages:
       - bash

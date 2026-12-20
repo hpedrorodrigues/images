@@ -2,7 +2,7 @@ contents:
   build_repositories:
     - '@local packages'
   repositories:
-    - https://dl-cdn.alpinelinux.org/alpine/edge/main
+    - https://dl-cdn.alpinelinux.org/alpine/v3.25/main
   packages:
     - alpine-baselayout-data
     - hadolint
