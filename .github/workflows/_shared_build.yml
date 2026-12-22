@@ -25,7 +25,7 @@ jobs:
         if: ${{ inputs.melange_package }}
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
       - name: Build apk package (melange)
-        uses: chainguard-dev/actions/melange-build@eb10cf748eddaeeef43f501a721d60a34ab90e1a # main
+        uses: chainguard-dev/actions/melange-build@0863f45219c1d06a5b4e5673ac9c479e0c584fa3 # main
         if: ${{ inputs.melange_package }}
         with:
           sign-with-temporary-key: true
